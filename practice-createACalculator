@@ -1,1 +1,31 @@
-//start here
+const calculator = {
+    absolute : function absValue(num) { //this property as the function to return an absolute number
+        return Math.abs(num);
+    },
+    powerOf : function powValue(baseNum,exponent) { //given two numbers this property returns a number to the power of the second number (baseNum, exponent) 
+        return Math.pow(baseNum,exponent);
+    },
+    squareRoot : function sqrtValue(num) { //this property returns the square root of a given number
+        return Math.sqrt(num);
+    },
+    round : function roundValue(num) { 
+        return Math.round(num * 100)/100; //multiplies the given number by 100, rounds to an integer (no decimals), then divides by 100 to give a value with 2 decimal places 
+    },
+    randomize : function ranValue(maxValue) {
+        return Math.floor(Math.random() * maxValue); //given the max value of a range of numbers, this property returns a random number within that range 
+    },
+    range : function endValues(num) {
+        return {
+            min : Math.min(...num), //returns minimum value in a list of numbers (...num)
+            max : Math.max(...num) //returns maximum value in a list of numbers (...num)
+        }
+    }
+}
+
+console.log(`The absolute value of -45.67 is:`,calculator.absolute(-45.67));
+console.log(`5 to the power of 3 equals:`,calculator.powerOf(5,3));
+console.log(`The square root of 144 is:`,calculator.squareRoot(144));
+console.log(`23.67891 rounded to 2 decimal places is:`,calculator.round(23.67891));
+console.log(`Here is a random number between 1-50:`,calculator.randomize(50));
+let list = [3,78,-12,0.5,27];
+console.log(calculator.range(list));
